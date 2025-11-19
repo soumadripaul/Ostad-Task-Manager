@@ -1,0 +1,126 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}Register - Task Manager{% endblock %}
+
+{% block extra_css %}
+<style>
+    .content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 600px;
+        background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+    }
+    
+    .auth-container {
+        max-width: 520px;
+        width: 100%;
+        padding: 50px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        animation: slideIn 0.5s ease-out;
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .auth-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    
+    .auth-header h2 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 10px;
+        letter-spacing: -0.5px;
+    }
+    
+    .auth-header p {
+        color: #6c757d;
+        font-size: 15px;
+    }
+    
+    .auth-footer {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 30px;
+        border-top: 2px solid #f0f0f0;
+    }
+    
+    .auth-footer p {
+        color: #6c757d;
+        font-size: 15px;
+        margin-bottom: 10px;
+    }
+    
+    .auth-footer a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        padding: 8px 16px;
+        border-radius: 8px;
+        display: inline-block;
+    }
+    
+    .auth-footer a:hover {
+        background: #f0f4ff;
+        transform: translateY(-2px);
+    }
+    
+    .btn-full {
+        width: 100%;
+        padding: 16px;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-header">
+        <h2>Create Account 🚀</h2>
+        <p>Start managing your tasks effectively</p>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {% for field in form %}
+        <div class="form-group mb-3">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+            <div class="alert alert-danger mt-1" style="padding: 8px; font-size: 14px;">
+                {% for error in field.errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if field.help_text %}
+                <small class="form-text text-muted">{{ field.help_text }}</small>
+            {% endif %}
+        </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+    </form>
+    
+    <div class="auth-footer">
+        <p>Already have an account?</p>
+        <a href="{% url 'login' %}">Sign in here</a>
+    </div>
+</div>
+{% endblock %}

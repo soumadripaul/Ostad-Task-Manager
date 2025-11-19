@@ -1,0 +1,272 @@
+{% extends 'tasks/base.html' %}
+
+{% block title %}{{ task.title }} - Task Manager{% endblock %}
+
+{% block extra_css %}
+<style>
+    .task-detail {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    .detail-header {
+        margin-bottom: 40px;
+        padding-bottom: 30px;
+        border-bottom: 3px solid #f0f0f0;
+        animation: slideIn 0.5s ease-out;
+    }
+    
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .detail-title {
+        font-size: 36px;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        line-height: 1.3;
+    }
+    
+    .detail-badges {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    
+    .badge {
+        padding: 10px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease;
+    }
+    
+    .badge:hover {
+        transform: translateY(-2px);
+    }
+    
+    .badge-pending {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        color: #856404;
+    }
+    
+    .badge-in-progress {
+        background: linear-gradient(135deg, #cce5ff 0%, #74b9ff 100%);
+        color: #004085;
+    }
+    
+    .badge-completed {
+        background: linear-gradient(135deg, #d4edda 0%, #55efc4 100%);
+        color: #155724;
+    }
+    
+    .badge-low {
+        background: linear-gradient(135deg, #d1ecf1 0%, #81ecec 100%);
+        color: #0c5460;
+    }
+    
+    .badge-medium {
+        background: linear-gradient(135deg, #fff3cd 0%, #fdcb6e 100%);
+        color: #856404;
+    }
+    
+    .badge-high {
+        background: linear-gradient(135deg, #f8d7da 0%, #ff7675 100%);
+        color: #721c24;
+    }
+    
+    .badge-overdue {
+        background: linear-gradient(135deg, #dc3545 0%, #ff4757 100%);
+        color: white;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.8; }
+    }
+    
+    .detail-section {
+        margin-bottom: 35px;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .detail-section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+    
+    .detail-section h3 {
+        font-size: 20px;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-weight: 700;
+        border-left: 4px solid #667eea;
+        padding-left: 15px;
+    }
+    
+    .detail-section p {
+        color: #495057;
+        line-height: 1.8;
+        font-size: 16px;
+    }
+    
+    .detail-info {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 35px;
+        border: 2px solid #e9ecef;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+    
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 2px solid #e9ecef;
+        transition: background 0.2s ease;
+    }
+    
+    .info-row:hover {
+        background: rgba(102, 126, 234, 0.05);
+        padding-left: 10px;
+        padding-right: 10px;
+        border-radius: 8px;
+    }
+    
+    .info-row:last-child {
+        border-bottom: none;
+    }
+    
+    .info-label {
+        font-weight: 700;
+        color: #2c3e50;
+        font-size: 15px;
+    }
+    
+    .info-value {
+        color: #495057;
+        font-size: 15px;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 35px;
+        flex-wrap: wrap;
+    }
+    
+    .action-buttons .btn {
+        flex: 1;
+        min-width: 150px;
+        padding: 14px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .action-buttons .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 25px;
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    
+    .back-link:hover {
+        background: #f0f4ff;
+        transform: translateX(-5px);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="task-detail">
+    <a href="{% url 'task_list' %}" class="back-link">← Back to Task List</a>
+    
+    <div class="detail-header">
+        <h1 class="detail-title">{{ task.title }}</h1>
+        <div class="detail-badges">
+            <span class="badge badge-{{ task.status }}">
+                {% if task.status == 'pending' %}⏳ Pending
+                {% elif task.status == 'in_progress' %}🔄 In Progress
+                {% else %}✅ Completed
+                {% endif %}
+            </span>
+            
+            <span class="badge badge-{{ task.priority }}">
+                {% if task.priority == 'low' %}🔵 Low Priority
+                {% elif task.priority == 'medium' %}🟡 Medium Priority
+                {% else %}🔴 High Priority
+                {% endif %}
+            </span>
+            
+            {% if task.is_overdue %}
+            <span class="badge badge-overdue">⚠️ Overdue</span>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="detail-section">
+        <h3>Description</h3>
+        <p>{{ task.description }}</p>
+    </div>
+    
+    <div class="detail-info">
+        <div class="info-row">
+            <span class="info-label">Due Date</span>
+            <span class="info-value">📅 {{ task.due_date|date:"F d, Y" }}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Created At</span>
+            <span class="info-value">🕐 {{ task.created_at|date:"F d, Y - h:i A" }}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Last Updated</span>
+            <span class="info-value">🔄 {{ task.updated_at|date:"F d, Y - h:i A" }}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Owner</span>
+            <span class="info-value">👤 {{ task.owner.username }}</span>
+        </div>
+    </div>
+    
+    <div class="action-buttons">
+        <a href="{% url 'task_update' task.pk %}" class="btn btn-primary">Edit Task</a>
+        <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger">Delete Task</a>
+        <a href="{% url 'task_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}
